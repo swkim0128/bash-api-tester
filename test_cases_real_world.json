@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Naver - Homepage availability",
+    "url": "https://www.naver.com",
+    "method": "GET",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (compatible; API-Tester/1.0)",
+      "Accept": "text/html"
+    },
+    "body": null,
+    "expect": {
+      "status_code": 200,
+      "body_contains": "NAVER"
+    }
+  },
+  {
+    "name": "Google - Homepage availability",
+    "url": "https://www.google.com",
+    "method": "GET",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (compatible; API-Tester/1.0)",
+      "Accept": "text/html"
+    },
+    "body": null,
+    "expect": {
+      "status_code": 200,
+      "body_contains": "Google"
+    }
+  },
+  {
+    "name": "GitHub API - Get public user info",
+    "url": "https://api.github.com/users/github",
+    "method": "GET",
+    "headers": {
+      "User-Agent": "API-Tester/1.0",
+      "Accept": "application/vnd.github.v3+json"
+    },
+    "body": null,
+    "expect": {
+      "status_code": 200,
+      "body_contains": "\"login\": \"github\""
+    }
+  },
+  {
+    "name": "JSONPlaceholder - Get posts (Public test API)",
+    "url": "https://jsonplaceholder.typicode.com/posts/1",
+    "method": "GET",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "body": null,
+    "expect": {
+      "status_code": 200,
+      "body_contains": "userId"
+    }
+  },
+  {
+    "name": "JSONPlaceholder - Create post (Public test API)",
+    "url": "https://jsonplaceholder.typicode.com/posts",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "body": {
+      "title": "Test Post",
+      "body": "This is a test post from bash-api-tester",
+      "userId": 1
+    },
+    "expect": {
+      "status_code": 201,
+      "body_contains": "Test Post"
+    }
+  },
+  {
+    "name": "RESTful API - Get list of users",
+    "url": "https://reqres.in/api/users?page=1",
+    "method": "GET",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "body": null,
+    "expect": {
+      "status_code": 200,
+      "body_contains": "\"data\""
+    }
+  },
+  {
+    "name": "RESTful API - Create user",
+    "url": "https://reqres.in/api/users",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "body": {
+      "name": "Test User",
+      "job": "QA Engineer"
+    },
+    "expect": {
+      "status_code": 201,
+      "body_contains": "Test User"
+    }
+  },
+  {
+    "name": "OpenWeather API - Get city weather (no auth required endpoint)",
+    "url": "https://samples.openweathermap.org/data/2.5/weather?q=London&appid=b6907d289e10d714a6e88b30761fae22",
+    "method": "GET",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "body": null,
+    "expect": {
+      "status_code": 200,
+      "body_contains": "London"
+    }
+  },
+  {
+    "name": "Kakao - Homepage availability",
+    "url": "https://www.kakao.com",
+    "method": "GET",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (compatible; API-Tester/1.0)",
+      "Accept": "text/html"
+    },
+    "body": null,
+    "expect": {
+      "status_code": 200,
+      "body_contains": "kakao"
+    }
+  },
+  {
+    "name": "Daum - Homepage availability",
+    "url": "https://www.daum.net",
+    "method": "GET",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (compatible; API-Tester/1.0)",
+      "Accept": "text/html"
+    },
+    "body": null,
+    "expect": {
+      "status_code": 200,
+      "body_contains": "Daum"
+    }
+  }
+]

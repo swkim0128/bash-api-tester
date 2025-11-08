@@ -1,0 +1,75 @@
+[
+  {
+    "name": "GET request - Success case",
+    "url": "https://httpbin.org/get",
+    "method": "GET",
+    "headers": {
+      "User-Agent": "API-Tester/1.0",
+      "Accept": "application/json"
+    },
+    "body": null,
+    "expect": {
+      "status_code": 200,
+      "body_contains": "headers"
+    }
+  },
+  {
+    "name": "POST request with JSON body - Success case",
+    "url": "https://httpbin.org/post",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "body": {
+      "test": "data",
+      "user": "tester",
+      "timestamp": "2025-01-08"
+    },
+    "expect": {
+      "status_code": 200,
+      "body_contains": "\"test\": \"data\""
+    }
+  },
+  {
+    "name": "404 Error verification",
+    "url": "https://httpbin.org/status/404",
+    "method": "GET",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "body": null,
+    "expect": {
+      "status_code": 404
+    }
+  },
+  {
+    "name": "PUT request - Success case",
+    "url": "https://httpbin.org/put",
+    "method": "PUT",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "id": 123,
+      "status": "updated"
+    },
+    "expect": {
+      "status_code": 200,
+      "body_contains": "\"status\": \"updated\""
+    }
+  },
+  {
+    "name": "DELETE request - Success case",
+    "url": "https://httpbin.org/delete",
+    "method": "DELETE",
+    "headers": {
+      "Authorization": "Bearer test-token"
+    },
+    "body": null,
+    "expect": {
+      "status_code": 200,
+      "body_contains": "Authorization"
+    }
+  }
+]
