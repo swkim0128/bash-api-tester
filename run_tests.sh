@@ -48,6 +48,15 @@ print_header() {
     echo ""
 }
 
+# Split curl output ("<body>\n<status>") portably (GNU/BSD) — pure bash, no head -n -1
+split_response_body() {
+    printf '%s' "${1%$'\n'*}"
+}
+
+split_response_status() {
+    printf '%s' "${1##*$'\n'}"
+}
+
 # Function to run a single test
 run_test() {
     local index=$1
@@ -84,8 +93,9 @@ run_test() {
 
     # Execute curl command
     local response=$(eval $curl_cmd)
-    local http_body=$(echo "$response" | head -n -1)
-    local http_status=$(echo "$response" | tail -n 1)
+    local http_body http_status
+    http_body=$(split_response_body "$response")
+    http_status=$(split_response_status "$response")
 
     # Validation
     local test_passed=true
@@ -177,5 +187,7 @@ main() {
     print_summary
 }
 
-# Run main function
-main
+# Run main function (skipped when sourced, e.g. by tests/test_response_split.sh)
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+    main
+fi
